@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chúc mừng sinh nhật Trúc</title>
+<meta name="claude:search" content="Thiệp chúc mừng sinh nhật động dành cho Trúc. Chạm vào hộp quà để xem chữ neon, tim và sao bay, kèm lời chúc.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:#12051f;color:#fff;font-family:'Patrick Hand',cursive;text-align:center}
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.f{position:absolute;top:100%;left:0;white-space:nowrap;color:#ffd6f2;text-shadow:0 0 6px #ff4fc3,0 0 16px #ff4fc3;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-125vh)}}
+main{position:relative;height:100%;display:flex;align-items:center;justify-content:center;padding:20px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid #ffe27a;outline-offset:6px;border-radius:12px}
+#gift{font-size:24px}
+#gift span{display:block;font-size:110px;animation:wig 1.6s ease-in-out infinite}
+@keyframes wig{50%{transform:rotate(8deg) scale(1.08)}}
+#card{display:none;max-width:420px;padding:26px 22px;border-radius:28px;background:rgba(18,5,31,.82);border:2px solid #ff4fc3;box-shadow:0 0 30px #ff4fc388}
+h1{font:400 clamp(30px,9vw,44px)/1.5 Pacifico,cursive;color:#ffe27a;text-shadow:0 0 14px #ff9d3c}
+p{font-size:21px;line-height:1.45;margin:14px 0}
+#cake{font-size:64px}
+.open #gift{display:none}
+.open #card{display:block}
+@media (prefers-reduced-motion:reduce){.f,#gift span{animation:none}.f{display:none}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<main>
+  <button id="gift"><span>🎁</span>Trúc ơi, chạm để mở quà nè</button>
+  <section id="card">
+    <button id="cake" aria-label="Thổi nến">🎂</button>
+    <h1>Chúc mừng sinh nhật Trúc</h1>
+    <p>Chúc Trúc tuổi mới thật nhiều sức khỏe, lúc nào cũng cười tươi, học hành và công việc suôn sẻ, tiền vô rủng rỉnh, muốn gì được nấy.</p>
+    <p id="wish">Ước một điều rồi chạm vào bánh để thổi nến nha!</p>
+  </section>
+</main>
+<script>
+const sky=document.getElementById('sky');
+const words=['Happy Birthday Trúc','Chúc mừng sinh nhật','Tuổi mới rực rỡ','Luôn vui vẻ nha','Trúc xinh','❤️','✨','🎈','🌟'];
+function rain(n){
+  for(let i=0;i<n;i++){
+    const e=document.createElement('div'),d=7+Math.random()*8;
+    e.className='f';e.textContent=words[i%words.length];
+    e.style.cssText=`left:${Math.random()*100-15}%;font-size:${14+Math.random()*20}px;animation-duration:${d}s;animation-delay:${-Math.random()*d}s;opacity:${.45+Math.random()*.55}`;
+    sky.appendChild(e);
+  }
+}
+let ac,end=0;
+function song(){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    if(ac.currentTime<end)return;
+    let t=ac.currentTime+.1;
+    'G4.75 G4.25 A4 G4 C5 B4:2 G4.75 G4.25 A4 G4 D5 C5:2 G4.75 G4.25 G5 E5 C5 B4 A4:2 F5.75 F5.25 E5 C5 D5 C5:3'.split(' ').forEach(s=>{
+      const n=s.slice(0,2),len=s.includes(':')?+s.split(':')[1]:+s.slice(2)||1;
+      const f={G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784}[n],o=ac.createOscillator(),g=ac.createGain(),d=len*.5;
+      o.type='triangle';o.frequency.value=f;
+      g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.25,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d;
+    });
+    end=t;
+  }catch(e){}
+}
+document.getElementById('gift').onclick=()=>{document.body.classList.add('open');rain(45);song()};
+document.getElementById('cake').onclick=e=>{
+  e.currentTarget.textContent='🎉';
+  document.getElementById('wish').textContent='Điều ước của Trúc đã được gửi đi rồi đó ✨';
+  rain(18);song();
+};
+</script>
+</body>
+</html>
